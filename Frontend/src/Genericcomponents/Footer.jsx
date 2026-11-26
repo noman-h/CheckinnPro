@@ -8,8 +8,8 @@ function Footer() {
   return (
     <footer className="border-t border-slate-200/80 bg-white/80 text-slate-600 backdrop-blur-sm transition-colors dark:border-slate-800 dark:bg-slate-950/80 dark:text-slate-300">
       {/* Main Footer */}
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:px-8 xl:px-12">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="w-full px-4 py-8 sm:px-6 md:px-8 xl:px-12">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-2">
             <div
@@ -25,13 +25,13 @@ function Footer() {
               </span>
             </div>
 
-            <p className="mt-4 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
+            <p className="mt-3 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
               A modern Hotel Management and Booking System designed to simplify
               hotel operations and provide a smooth and reliable booking
               experience.
             </p>
 
-            <div className="mt-5 flex items-center gap-2 text-sm font-medium text-indigo-600 dark:text-indigo-400">
+            <div className="mt-3 flex items-center gap-2 text-sm font-medium text-indigo-600 dark:text-indigo-400">
               <CalendarCheck size={17} />
               <span>Manage Hotels. Simplify Bookings.</span>
             </div>
@@ -39,11 +39,11 @@ function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
+            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
               Quick Links
             </h3>
 
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-2 text-sm">
               <li>
                 <button
                   onClick={() => navigate("/")}
@@ -84,11 +84,11 @@ function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
+            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
               Contact
             </h3>
 
-            <ul className="space-y-4 text-sm">
+            <ul className="space-y-2 text-sm">
               <li className="flex items-start gap-3">
                 <Mail
                   size={17}
@@ -117,7 +117,7 @@ function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="my-8 h-px bg-slate-200 dark:bg-slate-800" />
+        <div className="my-5 h-px bg-slate-200 dark:bg-slate-800" />
 
         {/* Bottom */}
         <div className="flex flex-col gap-4 text-sm sm:flex-row sm:items-center sm:justify-between">

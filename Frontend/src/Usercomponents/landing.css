@@ -1,0 +1,26 @@
+﻿.landing-hero{background:#e9f0e8;color:#172b22;overflow:hidden}.landing-hero-top{display:flex;justify-content:space-between;padding:22px 4%;font-size:11px;font-weight:800;letter-spacing:.14em;border-bottom:1px solid #172b2230}.landing-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:560px}.landing-copy{padding:8% 5% 7% 8%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.landing-eyebrow,.landing-search-kicker{font-size:11px;font-weight:800;letter-spacing:.16em}.landing-eyebrow{display:flex;align-items:center;gap:10px}.landing-eyebrow span{width:9px;height:9px;border-radius:50%;background:#ed704e}.landing-copy h1{font-size:clamp(4.2rem,7.8vw,8.4rem);font-weight:800;line-height:.91;letter-spacing:-.075em;margin:35px 0 28px}.landing-copy h1 em{font-family:Georgia,serif;font-weight:400;color:#e46c4e}.landing-intro{max-width:390px;font-size:17px;line-height:1.6;color:#52645a}.landing-cta,.landing-search-button{display:inline-flex;align-items:center;justify-content:center;gap:35px;background:#1c392c;color:white;padding:17px 23px;font-size:14px;font-weight:700;margin-top:30px;transition:background .2s}.landing-cta:hover,.landing-search-button:hover{background:#e46c4e}.landing-cta span{font-size:18px}.landing-visual{position:relative;min-height:560px;background:#d5dfd1}.landing-photo{position:absolute;inset:0;background:linear-gradient(0deg,#10291c40,transparent 35%),url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85') center/cover}.landing-stamp{position:absolute;top:8%;left:-48px;width:150px;height:150px;border-radius:50%;background:#ed704e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);gap:9px}.landing-stamp span{font-size:9px;font-weight:800;letter-spacing:.1em}.landing-stamp strong{font-family:Georgia,serif;font-style:italic;font-size:23px;line-height:.95}.landing-photo-caption{position:absolute;bottom:25px;left:30px;right:30px;display:flex;justify-content:space-between;align-items:center;color:white;font-size:11px;font-weight:800;letter-spacing:.15em}.landing-photo-caption span:last-child{font-size:32px}.landing-search-wrap{display:grid;grid-template-columns:1fr 1.4fr auto;gap:30px;align-items:center;background:#fff;padding:35px 8%;scroll-margin-top:70px}.landing-search-wrap h2{font-size:30px;letter-spacing:-.05em;font-weight:800;margin-top:5px}.landing-search{display:flex;gap:14px;align-items:center;border-bottom:1px solid #a8b4a9;padding:14px 0;color:#4d6255}.landing-search input{width:100%;outline:none;font-size:15px;color:#172b22;background:transparent}.landing-search-button{margin:0;white-space:nowrap}.landing-ticker{display:flex;justify-content:space-around;align-items:center;gap:35px;white-space:nowrap;background:#cfdfca;padding:17px;color:#284434;font-size:11px;font-weight:800;letter-spacing:.14em}.landing-ticker b{font-size:20px;color:#e46c4e}#hotel-results{scroll-margin-top:70px}@media(max-width:800px){.landing-hero-grid{grid-template-columns:1fr}.landing-copy{padding:70px 6% 80px}.landing-copy h1{font-size:clamp(4rem,13vw,7rem)}.landing-visual{min-height:400px}.landing-stamp{left:auto;right:25px;top:-65px}.landing-search-wrap{grid-template-columns:1fr;gap:15px;padding:35px 6%}.landing-search-button{justify-self:start}.landing-hero-top span:last-child{display:none}.landing-ticker{justify-content:flex-start}}
+
+/* Match the slate and indigo palette used throughout CheckInPro. */
+.landing-hero { background: #eef2ff; color: #0f172a; }
+.landing-hero-top { border-color: #cbd5e1; }
+.landing-eyebrow span, .landing-stamp { background: #4f46e5; }
+.landing-copy h1 em, .landing-ticker b { color: #4f46e5; }
+.landing-intro { color: #475569; }
+.landing-cta, .landing-search-button { background: #4f46e5; }
+.landing-cta:hover, .landing-search-button:hover { background: #4338ca; }
+.landing-visual { background: #cbd5e1; }
+.landing-search { color: #64748b; border-color: #cbd5e1; }
+.landing-search input { color: #0f172a; }
+.landing-ticker { background: #e0e7ff; color: #3730a3; }
+
+.dark .landing-hero { background: #0f172a; color: #f8fafc; }
+.dark .landing-hero-top { border-color: #334155; color: #cbd5e1; }
+.dark .landing-copy h1 em, .dark .landing-ticker b { color: #a5b4fc; }
+.dark .landing-intro { color: #cbd5e1; }
+.dark .landing-eyebrow span, .dark .landing-stamp { background: #6366f1; }
+.dark .landing-visual { background: #1e293b; }
+.dark .landing-search-wrap { background: #020617; }
+.dark .landing-search { color: #cbd5e1; border-color: #475569; }
+.dark .landing-search input { color: #f8fafc; }
+.dark .landing-search input::placeholder { color: #94a3b8; }
+.dark .landing-ticker { background: #1e293b; color: #e0e7ff; }

@@ -2,7 +2,8 @@ import axios from 'axios';
 import React, { useEffect, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import UseDebouncing from '../Hooks/UseDebouncing';
-import { Search, MapPin, Sparkles, RotateCcw, Building, ChevronRight, SlidersHorizontal, IndianRupee, X, Filter } from 'lucide-react';
+import './landing.css';
+import { Search, MapPin, RotateCcw, Building, ChevronRight, SlidersHorizontal, IndianRupee, X } from 'lucide-react';
 
 function UserDashboard() {
   const navigate = useNavigate();
@@ -12,7 +13,6 @@ function UserDashboard() {
   const [districtdata, setdistrictdata] = useState([]);
   const [statedata, setstatedata] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   // Filters & Search State
   const [search, setsearch] = useState('');
@@ -214,7 +214,7 @@ function UserDashboard() {
   const endItem = Math.min(currentPage * limit, totalHotels);
 
   const FilterContent = () => (
-    <div className="space-y-5">
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-[1fr_3fr_1.3fr]">
       {/* SORT BY */}
       <div>
         <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -234,8 +234,8 @@ function UserDashboard() {
       </div>
 
       {/* LOCATION SELECTORS */}
-      <div className="space-y-2.5">
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">
+      <div className="grid gap-2 sm:grid-cols-3">
+        <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 sm:col-span-3">
           Location
         </label>
         
@@ -299,134 +299,50 @@ function UserDashboard() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
       
-      {/* HERO BANNER SECTION */}
-      <header className="relative border-b border-slate-200/80 bg-linear-to-b from-indigo-900/10 via-slate-50 to-slate-100/80 py-8 shadow-xs dark:border-slate-800/80 dark:from-slate-900 dark:via-slate-900/90 dark:to-slate-950 sm:py-12 md:py-16">
-        <div className="w-full px-4 sm:px-6 md:px-8 xl:px-12">
-          <div className="mx-auto flex max-w-3xl flex-col items-center justify-center space-y-4 text-center sm:space-y-5">
-            
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3.5 py-1 text-xs font-semibold text-emerald-700 backdrop-blur-sm dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300">
-              <Sparkles size={14} />
-              <span>Book Premier Hotels & Suites</span>
-            </div>
-
-            <h1 className="bg-linear-to-r from-emerald-600 via-teal-500 to-indigo-600 bg-clip-text text-2xl font-black tracking-tight text-transparent sm:text-4xl lg:text-5xl">
-              Discover & Reserve Perfect Stays
-            </h1>
-            <p className="max-w-xl text-xs font-medium text-slate-600 dark:text-slate-400 sm:text-sm md:text-base">
-              Explore luxury resorts, executive suites, and budget stays at best guaranteed prices.
-            </p>
-
-            {/* SEARCH INPUT BAR */}
-            <div className="relative w-full max-w-2xl shadow-lg shadow-slate-200/50 dark:shadow-none">
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-emerald-500 sm:pl-4">
-                <Search className="h-4 w-4 sm:h-5 sm:w-5" />
-              </div>
-              <input
-                type="text"
-                placeholder="Search by hotel name, location, or city..."
-                value={search}
-                onChange={(e) => setsearch(e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-white py-3 pr-10 pl-10 text-xs font-medium text-slate-900 placeholder-slate-400 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:placeholder-slate-500 sm:py-4 sm:pr-12 sm:pl-12 sm:text-sm"
-              />
-              {search && (
-                <button
-                  onClick={() => setsearch('')}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 sm:pr-4"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-
+      <section className="landing-hero">
+        <div className="landing-hero-top"><span>STAYS FOR EVERY STORY</span><span>CHECKINPRO ? HOTEL DISCOVERY</span></div>
+        <div className="landing-hero-grid">
+          <div className="landing-copy">
+            <p className="landing-eyebrow"><span /> YOUR NEXT CHAPTER STARTS HERE</p>
+            <h1>Good places.<br /><em>Great</em> stays.</h1>
+            <p className="landing-intro">A little getaway or a big adventure? Find a place that feels just right, wherever you're headed.</p>
+            <a className="landing-cta" href="#explore-stays">Explore stays <span>?</span></a>
+          </div>
+          <div className="landing-visual" aria-label="A welcoming hotel interior">
+            <div className="landing-photo" />
+            <div className="landing-stamp"><span>MAKE ROOM FOR</span><strong>somewhere<br />new.</strong><span>? &nbsp; CHECKINPRO</span></div>
+            <div className="landing-photo-caption"><span>THE JOY OF CHECKING IN</span><span>?</span></div>
           </div>
         </div>
-      </header>
+        <div className="landing-search-wrap" id="explore-stays">
+          <div><span className="landing-search-kicker">FIND YOUR PLACE</span><h2>Where to next?</h2></div>
+          <div className="landing-search"><Search size={20} aria-hidden="true" /><input aria-label="Search hotels" type="text" placeholder="Search by hotel name, location, or city..." value={search} onChange={(e) => setsearch(e.target.value)} />{search && <button type="button" onClick={() => setsearch('')} aria-label="Clear search"><X size={18} /></button>}</div>
+          <a href="#hotel-results" className="landing-search-button">Discover stays</a>
+        </div>
+        <div className="landing-ticker" aria-hidden="true"><span>FIND YOUR PLACE</span><b>?</b><span>STAY A LITTLE LONGER</span><b>?</b><span>MAKE YOURSELF AT HOME</span><b>?</b><span>FIND YOUR PLACE</span></div>
+      </section>
 
       {/* MAIN CONTENT CONTAINER */}
-      <div className="w-full px-4 py-6 sm:px-6 md:px-8 xl:px-12 sm:py-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
+      <div id="hotel-results" className="w-full px-4 py-6 sm:px-6 md:px-8 xl:px-12 sm:py-8">
+        <div className="flex flex-col gap-6">
           
-          {/* DESKTOP SIDEBAR FILTERS */}
-          <aside className="hidden w-72 shrink-0 lg:block">
-            <div className="sticky top-20 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
-                <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
-                    Filters & Sort
-                  </span>
-                </div>
-                <button
-                  onClick={resetFilters}
-                  className="flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
-                >
-                  <RotateCcw className="h-3 w-3" />
-                  Reset
-                </button>
+          <section aria-label="Filters and sort" className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="mb-5 flex items-center justify-between gap-4 border-b border-slate-100 pb-3 dark:border-slate-800">
+              <div className="flex items-center gap-2">
+                <SlidersHorizontal className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                <h2 className="text-sm font-bold text-slate-900 dark:text-white">Filters &amp; sort</h2>
               </div>
-
-              <div className="mt-5">
-                <FilterContent />
-              </div>
+              <button type="button" onClick={resetFilters} className="flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+                <RotateCcw className="h-4 w-4" /> Reset
+              </button>
             </div>
-          </aside>
-
-          {/* MOBILE FILTER TOGGLE & OVERLAY DRAWER */}
-          <div className="flex items-center justify-between lg:hidden">
-            <button
-              onClick={() => setIsMobileFilterOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 shadow-xs transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
-            >
-              <Filter className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-              <span>Filters & Sort</span>
-            </button>
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              {filteredhotel.length} Stays
-            </span>
-          </div>
-
-          {isMobileFilterOpen && (
-            <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 backdrop-blur-sm sm:items-center p-0 sm:p-4 lg:hidden">
-              <div className="w-full max-w-lg rounded-t-2xl sm:rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900 max-h-[85vh] overflow-y-auto">
-                <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
-                  <div className="flex items-center gap-2">
-                    <SlidersHorizontal className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                    <span className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
-                      Filters & Sort Options
-                    </span>
-                  </div>
-                  <button
-                    onClick={() => setIsMobileFilterOpen(false)}
-                    className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-                  >
-                    <X className="h-5 w-5" />
-                  </button>
-                </div>
-
-                <FilterContent />
-
-                <div className="mt-6 flex gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-                  <button
-                    onClick={() => { resetFilters(); setIsMobileFilterOpen(false); }}
-                    className="flex-1 rounded-xl border border-slate-200 bg-slate-100 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                  >
-                    Reset All
-                  </button>
-                  <button
-                    onClick={() => setIsMobileFilterOpen(false)}
-                    className="flex-1 rounded-xl bg-emerald-600 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-emerald-500"
-                  >
-                    Apply Filters
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
+            <FilterContent />
+          </section>
 
           {/* HOTEL LISTINGS FEED */}
           <main className="min-w-0 flex-1">
             
-            <div className="mb-4 hidden items-center justify-between lg:flex">
+            <div className="mb-4 flex items-center justify-between">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Showing <strong className="text-slate-900 dark:text-white">{filteredhotel.length}</strong> Stays
                 {totalHotels > 0 && <span className="ml-1 text-slate-400">(Total {totalHotels})</span>}

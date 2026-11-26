@@ -34,6 +34,10 @@ module.exports=async (req,res,next)=>{
    if (err.message === "jwt malformed") {
       return res.status(401).json(err);
     }
+
+   if (err.message === "invalid signature") {
+      return res.status(401).json(err);
+    }
         
      return res.status(500).json({message:"internal server error",err})
     }
